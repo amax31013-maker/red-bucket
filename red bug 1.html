@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Bucket | Crispy Perfection in Colombo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #E4002B;
+            --dark: #121212;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f8f8;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+
+        .bg-primary { background-color: var(--primary); }
+        .text-primary { color: var(--primary); }
+
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(228, 0, 43, 0.1);
+        }
+
+        /* 3D Tilt Effect Simulation */
+        .food-card {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+            perspective: 1000px;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(2deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* Badge Animation */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(228, 0, 43, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(228, 0, 43, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(228, 0, 43, 0); }
+        }
+        .hot-deal { animation: pulse-glow 2s infinite; }
+
+        .cart-sidebar {
+            transition: transform 0.3s ease-in-out;
+            z-index: 1000;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #121212 0%, #2d0008 100%);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 glass-nav py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white text-xl">
+                <i class="fas fa-drumstick-bite"></i>
+            </div>
+            <span class="text-2xl font-brand tracking-tighter text-dark">RED<span class="text-primary">BUCKET</span></span>
+        </div>
+        
+        <div class="hidden md:flex gap-8 font-semibold text-sm uppercase tracking-widest">
+            <a href="#home" class="hover:text-primary transition">Home</a>
+            <a href="#menu" class="hover:text-primary transition">Menu</a>
+            <a href="#offers" class="hover:text-primary transition">Offers</a>
+            <a href="#delivery" class="hover:text-primary transition">Track</a>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <button onclick="toggleCart()" class="relative p-2">
+                <i class="fas fa-shopping-bag text-2xl"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">0</span>
+            </button>
+            <button class="bg-primary text-white px-6 py-2 rounded-full font-bold hover:opacity-90 transition shadow-lg">ORDER NOW</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center pt-20 px-6 md:px-12 overflow-hidden">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <span class="text-primary font-bold tracking-[0.3em] uppercase mb-4 block">New Launch 2026</span>
+                <h1 class="text-white text-6xl md:text-8xl mb-6">CRUNCH <br> <span class="text-primary">THAT SPEAKS.</span></h1>
+                <p class="text-gray-400 text-lg mb-8 max-w-md">Experience the legendary Sri Lankan spice blend locked inside our signature ultra-crispy golden coating.</p>
+                <div class="flex gap-4">
+                    <a href="#menu" class="bg-primary text-white px-8 py-4 rounded-xl font-bold text-lg hover:scale-105 transition-transform">Explore Menu</a>
+                    <button class="border border-gray-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-dark transition">Daily Deals</button>
+                </div>
+            </div>
+            <div class="relative" data-aos="zoom-in">
+                <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80" alt="Crispy Chicken" class="rounded-3xl shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+                <div class="absolute -bottom-10 -left-10 bg-white p-6 rounded-2xl shadow-2xl hidden md:block">
+                    <p class="text-dark font-bold text-xl">Family Bucket</p>
+                    <p class="text-primary font-black text-2xl">Rs. 2,200</p>
+                    <button class="mt-2 text-xs font-bold underline">ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFERS SLIDER -->
+    <section id="offers" class="py-20 bg-white px-6">
+        <div class="container mx-auto">
+            <h2 class="text-center text-4xl mb-12">EXCLUSIVE <span class="text-primary">OFFERS</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Offer 1 -->
+                <div class="bg-dark rounded-3xl p-8 text-white relative overflow-hidden group hot-deal">
+                    <div class="relative z-10">
+                        <span class="bg-primary px-3 py-1 rounded-full text-xs font-bold mb-4 inline-block">HOT DEAL</span>
+                        <h3 class="text-2xl mb-2">Mega Family Meal</h3>
+                        <p class="text-gray-400 text-sm mb-6">8 pcs Chicken, 2 Large Fries, 4 Soft Drinks</p>
+                        <p class="text-3xl font-black mb-4">Rs. 4,200</p>
+                        <button onclick="addToCart('Mega Family Meal', 4200)" class="w-full bg-white text-dark py-3 rounded-xl font-bold group-hover:bg-primary group-hover:text-white transition">Claim Offer</button>
+                    </div>
+                    <i class="fas fa-percentage absolute -right-4 -bottom-4 text-9xl text-white/5 rotate-12"></i>
+                </div>
+                <!-- Offer 2 -->
+                <div class="bg-primary rounded-3xl p-8 text-white relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <span class="bg-dark px-3 py-1 rounded-full text-xs font-bold mb-4 inline-block">BEST SELLER</span>
+                        <h3 class="text-2xl mb-2">Zinger Combo</h3>
+                        <p class="text-white/80 text-sm mb-6">2 Zinger Burgers + 2 Regular Drinks</p>
+                        <p class="text-3xl font-black mb-4">Rs. 1,800</p>
+                        <button onclick="addToCart('Zinger Combo', 1800)" class="w-full bg-dark text-white py-3 rounded-xl font-bold transition">Claim Offer</button>
+                    </div>
+                    <i class="fas fa-fire absolute -right-4 -bottom-4 text-9xl text-black/10 rotate-12"></i>
+                </div>
+                <!-- Offer 3 -->
+                <div class="bg-gray-100 rounded-3xl p-8 text-dark relative overflow-hidden group border-2 border-dashed border-primary/20">
+                    <div class="relative z-10">
+                        <span class="bg-primary text-white px-3 py-1 rounded-full text-xs font-bold mb-4 inline-block">LIMITED OFFER</span>
+                        <h3 class="text-2xl mb-2">The Solo Box</h3>
+                        <p class="text-gray-500 text-sm mb-6">Wrap + Regular Fries + Drink</p>
+                        <p class="text-3xl font-black mb-4">Rs. 1,400</p>
+                        <button onclick="addToCart('The Solo Box', 1400)" class="w-full bg-primary text-white py-3 rounded-xl font-bold transition">Claim Offer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="py-20 px-6 bg-gray-50">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-5xl mb-2">OUR <span class="text-primary">MENU</span></h2>
+                    <p class="text-gray-500">Hand-breaded, freshly prepared, every single day.</p>
+                </div>
+                <div class="flex gap-2 overflow-x-auto pb-2 w-full md:w-auto">
+                    <button class="px-6 py-2 bg-primary text-white rounded-full font-bold whitespace-nowrap">All Items</button>
+                    <button class="px-6 py-2 bg-white text-gray-500 rounded-full font-bold shadow-sm whitespace-nowrap">Chicken</button>
+                    <button class="px-6 py-2 bg-white text-gray-500 rounded-full font-bold shadow-sm whitespace-nowrap">Burgers</button>
+                    <button class="px-6 py-2 bg-white text-gray-500 rounded-full font-bold shadow-sm whitespace-nowrap">Sides</button>
+                </div>
+            </div>
+
+            <!-- MENU GRID (JS Generated for brevity) -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Items will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- DELIVERY STATUS UI -->
+    <section id="delivery" class="py-20 bg-dark text-white px-6">
+        <div class="container mx-auto max-w-4xl bg-white/5 p-8 md:p-12 rounded-[40px] backdrop-blur-lg border border-white/10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl mb-6">TRACK YOUR <br><span class="text-primary">HUNGER</span></h2>
+                    <div class="space-y-4">
+                        <div class="relative">
+                            <input type="text" placeholder="Enter Delivery Address" class="w-full bg-white/10 border border-white/20 p-4 rounded-xl focus:outline-none focus:border-primary">
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-1 bg-white/10 p-4 rounded-xl border border-white/20">
+                                <p class="text-xs text-gray-400 uppercase">Est. Time</p>
+                                <p class="text-xl font-bold">30 - 45 Mins</p>
+                            </div>
+                            <div class="flex-1 bg-white/10 p-4 rounded-xl border border-white/20">
+                                <p class="text-xs text-gray-400 uppercase">Status</p>
+                                <p class="text-xl font-bold text-primary">Live Kitchen</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-yellow-500 italic"><i class="fas fa-exclamation-triangle mr-2"></i> This is a demo website – ordering is not active</p>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80" alt="Delivery" class="rounded-3xl opacity-50 grayscale hover:grayscale-0 transition duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white pt-20 pb-10 px-6 border-t">
+        <div class="container mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <span class="text-xl font-brand tracking-tighter text-dark">RED<span class="text-primary">BUCKET</span></span>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">The ultimate destination for crispy chicken lovers in Sri Lanka. High quality ingredients, secret recipes, and unmatched crunch.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-widest text-xs">Quick Links</h4>
+                <ul class="text-gray-500 text-sm space-y-4">
+                    <li><a href="#" class="hover:text-primary">Our Story</a></li>
+                    <li><a href="#" class="hover:text-primary">Menu PDF</a></li>
+                    <li><a href="#" class="hover:text-primary">Nutrition Info</a></li>
+                    <li><a href="#" class="hover:text-primary">Store Locator</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-widest text-xs">Contact Us</h4>
+                <ul class="text-gray-500 text-sm space-y-4">
+                    <li><i class="fas fa-map-marker-alt text-primary mr-2"></i> 123 Galle Road, Colombo 03</li>
+                    <li><i class="fas fa-phone text-primary mr-2"></i> +94 11 234 5678</li>
+                    <li><i class="fas fa-envelope text-primary mr-2"></i> hello@redbucket.lk</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-widest text-xs">Follow the Crunch</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center border-t pt-10 text-gray-400 text-xs">
+            <p>&copy; 2026 Red Bucket Sri Lanka. All Rights Reserved. Created for Demo Purposes.</p>
+        </div>
+    </footer>
+
+    <!-- CART SIDEBAR -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-[400px] bg-white shadow-2xl translate-x-full cart-sidebar flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center bg-dark text-white">
+            <h3 class="text-xl font-bold">Your Bucket</h3>
+            <button onclick="toggleCart()" class="text-2xl">&times;</button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Empty Cart State -->
+            <div class="text-center py-20 text-gray-400">
+                <i class="fas fa-shopping-basket text-5xl mb-4"></i>
+                <p>Your bucket is empty!</p>
+            </div>
+        </div>
+
+        <div class="p-6 border-t bg-gray-50">
+            <div class="flex justify-between text-xl font-black mb-4">
+                <span>Total:</span>
+                <span id="cart-total" class="text-primary">Rs. 0</span>
+            </div>
+            <div class="bg-yellow-100 border-l-4 border-yellow-500 p-4 mb-4 text-xs text-yellow-800">
+                <i class="fas fa-info-circle mr-2"></i> Delivery system currently unavailable – Demo version only
+            </div>
+            <button class="w-full bg-primary text-white py-4 rounded-xl font-bold hover:scale-[1.02] transition">CHECKOUT NOW</button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const menuData = [
+            { id: 1, name: 'Classic Chicken', price: 700, cat: 'Chicken', desc: 'Original recipe chicken with 11 secret herbs and spices.', img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=400&q=80' },
+            { id: 2, name: 'Spicy Chicken', price: 750, cat: 'Chicken', desc: 'Hot and spicy marinated chicken, double-breaded for extra crunch.', img: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=400&q=80' },
+            { id: 3, name: 'Hot Wings', price: 900, cat: 'Chicken', desc: '6 pieces of spicy wings tossed in signature pepper seasoning.', img: 'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=400&q=80' },
+            { id: 4, name: 'Zinger Burger', price: 850, cat: 'Burgers', desc: 'The world-famous spicy chicken fillet burger with mayo and lettuce.', img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80' },
+            { id: 5, name: 'Double Burger', price: 1200, cat: 'Burgers', desc: 'Two juicy chicken patties layered with molten cheese.', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80' },
+            { id: 6, name: 'Chicken Wrap', price: 800, cat: 'Wraps', desc: 'Crispy strips wrapped in a soft tortilla with fresh veggies.', img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=80' },
+            { id: 7, name: 'French Fries', price: 500, cat: 'Sides', desc: 'Golden skin-on fries, salted to perfection.', img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=400&q=80' },
+            { id: 8, name: 'Loaded Fries', price: 750, cat: 'Sides', desc: 'Fries topped with popcorn chicken and spicy mayo sauce.', img: 'https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=400&q=80' },
+            { id: 9, name: 'Chicken Bucket', price: 2200, cat: 'Chicken', desc: '8 pieces of our legendary chicken for the whole family.', img: 'https://images.unsplash.com/photo-1614332287897-cdc485fa562d?auto=format&fit=crop&w=400&q=80' },
+            { id: 10, name: 'Cheese Balls', price: 650, cat: 'Sides', desc: 'Melty gooey cheese inside a crispy golden shell.', img: 'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=400&q=80' },
+            { id: 11, name: 'Cola Drink', price: 300, cat: 'Drinks', desc: 'Chilled refreshing cola to wash down the spice.', img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80' },
+            { id: 12, name: 'Crispy Strips', price: 850, cat: 'Chicken', desc: 'Boneless tender strips of chicken breast.', img: 'https://images.unsplash.com/photo-1562967962-171850106198?auto=format&fit=crop&w=400&q=80' },
+            { id: 13, name: 'Cheese Burger', price: 950, cat: 'Burgers', desc: 'Classic burger with extra cheddar cheese slices.', img: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=400&q=80' },
+            { id: 14, name: 'Spicy Crunch', price: 800, cat: 'Burgers', desc: 'Infused with local chili flakes for that extra kick.', img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=400&q=80' },
+            { id: 15, name: 'BBQ Burger', price: 1000, cat: 'Burgers', desc: 'Smoky BBQ sauce drizzled over flame-grilled chicken.', img: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=400&q=80' },
+            { id: 16, name: 'Spicy Wrap', price: 850, cat: 'Wraps', desc: 'Spicy strips with jalapenos and dynamite sauce.', img: 'https://images.unsplash.com/photo-1541014741259-df549fa9ba6f?auto=format&fit=crop&w=400&q=80' },
+            { id: 17, name: 'Chicken Sub', price: 900, cat: 'Wraps', desc: 'Long toasted sub filled with crispy chicken chunks.', img: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=400&q=80' },
+            { id: 18, name: 'Grilled Roll', price: 950, cat: 'Wraps', desc: 'Healthy grilled chicken option with herbs.', img: 'https://images.unsplash.com/photo-1512852939750-1305098529bf?auto=format&fit=crop&w=400&q=80' },
+            { id: 19, name: 'Nuggets (9pc)', price: 700, cat: 'Sides', desc: 'Bite-sized chicken nuggets with honey mustard.', img: 'https://images.unsplash.com/photo-1569058242253-92a9c71f9867?auto=format&fit=crop&w=400&q=80' },
+            { id: 20, name: 'Coleslaw', price: 400, cat: 'Sides', desc: 'Freshly shredded cabbage in creamy dressing.', img: 'https://images.unsplash.com/photo-1572656631137-7935297eff55?auto=format&fit=crop&w=400&q=80' },
+            { id: 21, name: 'Lemon Drink', price: 350, cat: 'Drinks', desc: 'Zesty sparkling lemon lime soda.', img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80' },
+            { id: 22, name: 'Iced Tea', price: 400, cat: 'Drinks', desc: 'House-made peach infused iced tea.', img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&q=80' },
+            { id: 23, name: 'Milkshake', price: 600, cat: 'Drinks', desc: 'Thick chocolate fudge milkshake.', img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80' },
+            { id: 24, name: 'Energy Drink', price: 500, cat: 'Drinks', desc: 'Gives you the boost you need.', img: 'https://images.unsplash.com/photo-1622543953490-0b70d38a531e?auto=format&fit=crop&w=400&q=80' },
+            { id: 25, name: 'Popcorn Chicken', price: 650, cat: 'Chicken', desc: 'Small bites of joy in a box.', img: 'https://images.unsplash.com/photo-1639024471283-035188835118?auto=format&fit=crop&w=400&q=80' }
+        ];
+
+        // Generate Menu UI
+        const menuGrid = document.getElementById('menu-grid');
+        menuData.forEach(item => {
+            menuGrid.innerHTML += `
+                <div class="bg-white rounded-[32px] p-4 food-card group border border-gray-100" data-aos="fade-up">
+                    <div class="relative mb-4 overflow-hidden rounded-2xl h-48">
+                        <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="${item.name}">
+                        <div class="absolute top-2 right-2 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary">
+                            ${item.cat}
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg leading-tight">${item.name}</h3>
+                            <span class="text-primary font-black">Rs.${item.price}</span>
+                        </div>
+                        <p class="text-gray-400 text-xs mb-6 line-clamp-2">${item.desc}</p>
+                        <button onclick="addToCart('${item.name}', ${item.price})" class="w-full py-3 bg-gray-100 rounded-xl font-bold text-sm hover:bg-primary hover:text-white transition-colors duration-300">
+                            ADD TO BUCKET
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+
+        // CART LOGIC
+        let cart = [];
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartItemsDiv = document.getElementById('cart-items');
+        const cartTotalSpan = document.getElementById('cart-total');
+        const cartCountSpan = document.getElementById('cart-count');
+
+        function toggleCart() {
+            cartSidebar.classList.toggle('translate-x-full');
+        }
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCart();
+            // Simple animation feedback
+            if(cartSidebar.classList.contains('translate-x-full')) {
+                cartCountSpan.classList.add('scale-150');
+                setTimeout(() => cartCountSpan.classList.remove('scale-150'), 200);
+            }
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCart();
+        }
+
+        function changeQty(name, delta) {
+            const item = cart.find(i => i.name === name);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) removeFromCart(name);
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = `
+                    <div class="text-center py-20 text-gray-400">
+                        <i class="fas fa-shopping-basket text-5xl mb-4"></i>
+                        <p>Your bucket is empty!</p>
+                    </div>`;
+            } else {
+                cartItemsDiv.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm">${item.name}</h4>
+                            <p class="text-primary font-black">Rs. ${item.price * item.qty}</p>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white px-3 py-1 rounded-lg border">
+                            <button onclick="changeQty('${item.name}', -1)" class="text-gray-400 hover:text-primary">-</button>
+                            <span class="font-bold text-sm">${item.qty}</span>
+                            <button onclick="changeQty('${item.name}', 1)" class="text-gray-400 hover:text-primary">+</button>
+                        </div>
+                        <button onclick="removeFromCart('${item.name}')" class="text-gray-300 hover:text-red-500">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            cartTotalSpan.innerText = `Rs. ${total}`;
+            cartCountSpan.innerText = count;
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2', 'shadow-md');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.remove('py-2', 'shadow-md');
+                nav.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>
